@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+**/.pbi/
+*.pbix
+local_report/
+*.local.csv
+~$*.xlsx

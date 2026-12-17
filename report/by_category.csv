@@ -1,0 +1,7 @@
+category,total,completed,pending,completion_pct,avg_resolution_days
+Civil,467,310,157,66.4,209.1
+Property,260,163,97,62.7,265.4
+Family,289,219,70,75.8,201.9
+Commercial,306,243,63,79.4,161.6
+Consumer,272,241,31,88.6,104.0
+Labour,206,176,30,85.4,146.8

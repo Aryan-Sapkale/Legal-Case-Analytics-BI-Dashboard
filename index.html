@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casebook | Legal case analytics</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand">
+<svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 4v23M9 28h14M4 9l12-2 12 2M7 9l-5 11h10L7 9zm18 0-5 11h10L25 9z"/>
+<path d="M2 20q5 7 10 0m8 0q5 7 10 0"/>
+</svg>Casebook</div>
+<nav>
+<button class="active" id="overview" aria-pressed="true">Overview</button>
+<button id="register" aria-pressed="false">Case register</button>
+</nav>
+<span id="badge">
+</span>
+</div>
+</header>
+<main class="wrap">
+<p id="startup" role="alert">If this message stays visible, open the complete project folder and launch index.html in Edge or Chrome. File previews may block JavaScript.</p>
+<div class="row heading">
+<div>
+<h1 id="title">Legal case analytics</h1>
+<p id="subtitle">
+</p>
+</div>
+<div class="filters">
+<label>City<select id="city">
+<option value="">All cities</option>
+</select>
+</label>
+<label>Category<select id="category">
+<option value="">All categories</option>
+</select>
+</label>
+<button id="reset">Reset</button>
+</div>
+</div>
+<section id="summary">
+<div class="metrics" id="metrics" aria-live="polite">
+</div>
+<div class="grid">
+<article class="box">
+<div class="row">
+<h2>Filings and closures</h2>
+<div class="switch">
+<button id="month" aria-pressed="true" class="active">Monthly</button>
+<button id="year" aria-pressed="false">Yearly</button>
+</div>
+</div>
+<div class="legend">
+<span class="key">
+<i style="background:#345f85">
+</i>Filed</span>
+<span class="key">
+<i style="background:#0a9481">
+</i>Closed</span>
+</div>
+<div id="plot">
+</div>
+<div id="note">
+</div>
+</article>
+<article class="box">
+<h2>Cases by category</h2>
+<div class="legend">
+<span class="key">
+<i style="background:#087b72">
+</i>Completed</span>
+<span class="key">
+<i style="background:#efab68">
+</i>Pending</span>
+</div>
+<div id="cats">
+</div>
+</article>
+</div>
+<div class="grid bottom">
+<article class="box">
+<h2>Outcomes</h2>
+<p>Share of completed cases</p>
+<div id="outcomes">
+</div>
+</article>
+<article class="box">
+<div class="row">
+<h2>Age of pending cases</h2>
+<button class="link" id="old">View over 365 days →</button>
+</div>
+<p>Days since filing at the snapshot date</p>
+<div class="age" id="age">
+</div>
+<div id="ageNote">
+</div>
+</article>
+</div>
+</section>
+<section id="details" class="box" hidden>
+<div class="row">
+<div class="filters">
+<input type="search" aria-label="Search case ID" id="search" placeholder="Search case ID">
+<select id="status" aria-label="Case status">
+<option value="">All statuses</option>
+<option>Pending</option>
+<option>Completed</option>
+<option value="recent">Pending 0–90 days</option>
+<option value="middle">Pending 91–365 days</option>
+<option value="aged">Pending over 365 days</option>
+</select>
+<select id="outcome" aria-label="Outcome">
+<option value="">All outcomes</option>
+</select>
+</div>
+<button id="export">Export CSV ↓</button>
+</div>
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Case ID</th>
+<th>City</th>
+<th>Category</th>
+<th>Filed</th>
+<th>Closed</th>
+<th>Status</th>
+<th>Outcome</th>
+<th>Days</th>
+</tr>
+</thead>
+<tbody id="body">
+</tbody>
+</table>
+</div>
+<div class="row">
+<small id="count" aria-live="polite">
+</small>
+<div class="row">
+<button id="prev">Previous</button>
+<button id="next">Next</button>
+</div>
+</div>
+<p>Days measure time from filing to closure or, for pending cases, to the snapshot.</p>
+</section>
+<footer id="foot">
+</footer>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
